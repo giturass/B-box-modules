@@ -85,12 +85,28 @@ func repositoryHeaders(values map[string][]string) http.Header {
 	return result
 }
 
+func repositoryProcessingDirectory(t *testing.T) string {
+	t.Helper()
+	StopService()
+	managerMu.Lock()
+	previousStore, previousState := store, lastCaptureState
+	store, lastCaptureState = nil, State{}
+	managerMu.Unlock()
+	t.Cleanup(func() {
+		StopService()
+		managerMu.Lock()
+		store, lastCaptureState = previousStore, previousState
+		managerMu.Unlock()
+	})
+	return t.TempDir()
+}
+
 func repositoryRequest(t *testing.T, fixture repositoryHTTPCase, mode, switches string) {
 	t.Helper()
 	rewrite, _ := repositoryExpanded(t, fixture.Module, mode, switches)
 	// Use the production preparation path so a closed profile switch cannot
 	// accidentally be bypassed by compiling and manually attaching a program.
-	prepared, err := PrepareProcessing(t.TempDir(), nil, &rewrite, nil, "", nil, "")
+	prepared, err := PrepareProcessing(repositoryProcessingDirectory(t), nil, &rewrite, nil, "", nil, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,6 +120,7 @@ func repositoryRequest(t *testing.T, fixture repositoryHTTPCase, mode, switches 
 	var matched []string
 	if prepared != nil {
 		engine := newProcessingEngine(prepared)
+		t.Cleanup(engine.Close)
 		port := uint16(443)
 		if request.URL.Scheme == "http" {
 			port = 80

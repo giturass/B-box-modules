@@ -4,6 +4,23 @@
 
 接口基线由 [compatibility.json](../compatibility.json) 维护：B-box 应用 `9b7d9378695420166c71754f84185308f57cb59c`，fork 核心 `7aba09fdf515f5e2141c5e6cf9bf3f89cd68ef4c`，核心 `1.15.0-alpha.15`，Go `1.27.4`。改变基线后须重新运行验证并说明接口差异。
 
+## 当前验证记录
+
+2026-12-01，模块及测试源码 [`32ab3023d52b7d20231d89bf154a50cf22c302a0`](https://github.com/giturass/B-box-modules/commit/32ab3023d52b7d20231d89bf154a50cf22c302a0) 通过 [Actions 46648031074](https://github.com/giturass/B-box-modules/actions/runs/46648031074) 的全部步骤。接口基线保持上述应用/core SHA；实际测试环境为 Linux amd64、Go `1.27.4`。本文件随后仅补充记录，结论固定于该功能源码及其 [catalog 文件哈希](https://github.com/giturass/B-box-modules/blob/32ab3023d52b7d20231d89bf154a50cf22c302a0/catalog.json)。
+
+- 本机 `python3 tools/validate.py`、`git diff --check` 和提交前 `git diff --cached --check` 通过；静态输出为 3 模块、43 HTTP 用例、30 MITM 用例、62 个 Markdown 链接。
+- Actions 校验固定核心 SHA 和 `.b-box` 依赖副本，实际执行下列两条带 race 的原生测试。日志中 libbox 的 23 个测试及子测试、httpdebug 的 145 个测试及子测试均通过，无失败或跳过。
+- 已下载并核对 [日志产物](https://github.com/giturass/B-box-modules/actions/runs/46648031074/artifacts/15489510627) 中的 `baselines.json`、静态输出及两个包的 JSON 测试事件；模块仓库 SHA 与本次 run 的 head SHA 一致。
+
+```sh
+go test -json -race -tags=with_xhttp -ldflags=-checklinkname=0 ./experimental/libbox -run '^TestModuleRepository' -count=1 -timeout=5m
+go test -json -race -ldflags=-checklinkname=0 ./experimental/httpdebug -run '^TestModuleRepository' -count=1 -timeout=5m
+```
+
+HTTP 用例使用请求实际 Host/Port，覆盖默认端口的 Host 候选和基础 80/443 处理范围；MITM 用例显式区分是否已嗅探 SNI。原生检查覆盖解析、完整配置、三模块一起合并、单模块启用/禁用/移除、总开关、Google 302 的路径/查询、请求头替换和主机范围。**Android 安装、VPN 接管、真实客户端 CA 信任及 Google/知乎/GitHub 网站效果均未验收**；没有构建 APK/AAR、向目标网站发送请求或在本机运行 Go 编译/测试。
+
+首次 [`3b80ccaf499a0affd1baa19af1bf7a673629d5b4`](https://github.com/giturass/B-box-modules/commit/3b80ccaf499a0affd1baa19af1bf7a673629d5b4) 的 [Actions 46647722361](https://github.com/giturass/B-box-modules/actions/runs/46647722361) 因 HTTP runner 在用例间复用全局资源目录，报 `capture storage has already been initialized at another path`。上述通过提交隔离并恢复测试资源状态；三个模块文件内容未改变。首次失败运行不作为通过依据。
+
 ## 静态检查
 
 在仓库中执行：
@@ -54,4 +71,4 @@ Actions：本次 run URL、head SHA、各相关作业结果、日志产物链接
 未覆盖：目标网站/设备/协议/配置组合等具体范围
 ```
 
-只有完成且对应本次 SHA 的记录才能写入“通过”。失败保留诊断，修复后记录新提交和新运行；历史通过不自动沿用到新模块内容。当前任务的实际检查记录由维护者完成运行后补入本文件。
+只有完成且对应本次 SHA 的记录才能写入“通过”。失败保留诊断，修复后记录新提交和新运行；历史通过不自动沿用到新模块内容。后续检查继续按此格式追加，对照本文件的当前记录保留提交与运行的对应关系。

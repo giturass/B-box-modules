@@ -1,0 +1,1297 @@
+{
+  "format": "b-box-module-cases",
+  "version": 1,
+  "cases": [
+    {
+      "id": "google-root",
+      "module": "google-cn-redirect",
+      "url": "https://google.cn",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com"
+      }
+    },
+    {
+      "id": "google-www-root",
+      "module": "google-cn-redirect",
+      "url": "https://www.google.cn/",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com/"
+      }
+    },
+    {
+      "id": "google-g-path-query",
+      "module": "google-cn-redirect",
+      "url": "https://g.cn/search?q=B%20box&hl=zh-CN",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com/search?q=B%20box&hl=zh-CN"
+      }
+    },
+    {
+      "id": "google-www-g-http",
+      "module": "google-cn-redirect",
+      "url": "http://www.g.cn/search?q=hello",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com/search?q=hello"
+      }
+    },
+    {
+      "id": "google-query-without-path",
+      "module": "google-cn-redirect",
+      "url": "https://google.cn?hl=zh-CN",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com?hl=zh-CN"
+      }
+    },
+    {
+      "id": "google-maps-path-query",
+      "module": "google-cn-redirect",
+      "url": "https://maps.google.cn/maps/place/a%2Fb?hl=zh&x=1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:1"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://maps.google.com/maps/place/a%2Fb?hl=zh&x=1"
+      }
+    },
+    {
+      "id": "google-ditu-http",
+      "module": "google-cn-redirect",
+      "url": "http://ditu.google.cn/?q=Beijing",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:1"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://maps.google.com/?q=Beijing"
+      }
+    },
+    {
+      "id": "google-maps-root",
+      "module": "google-cn-redirect",
+      "url": "https://maps.google.cn",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:1"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://maps.google.com"
+      }
+    },
+    {
+      "id": "google-domain-suffix",
+      "module": "google-cn-redirect",
+      "url": "https://google.cn.evil.example/search?q=a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-www-dot-required",
+      "module": "google-cn-redirect",
+      "url": "https://wwwXgoogle.cn/search",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-unrelated-subdomain",
+      "module": "google-cn-redirect",
+      "url": "https://mail.google.cn/",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-maps-dot-required",
+      "module": "google-cn-redirect",
+      "url": "https://dituXgoogle.cn/maps",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-target-unchanged",
+      "module": "google-cn-redirect",
+      "url": "https://www.google.com/search?q=a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-default-port-candidate",
+      "module": "google-cn-redirect",
+      "url": "https://google.cn:443/search",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "url_rewrite:0"
+      ],
+      "expected": {
+        "status": 302,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        },
+        "location": "https://www.google.com/search"
+      }
+    },
+    {
+      "id": "zhihu-question",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/question/123?utm_source=test",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-topic-http",
+      "module": "zhihu-browser",
+      "url": "http://m.zhihu.com/topic/123",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-nested-label",
+      "module": "zhihu-browser",
+      "url": "https://m.www.zhihu.com/topic?x=1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-path-root",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/question",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-missing-user-agent",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-empty-user-agent-list",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/topic/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": []
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-root-domain",
+      "module": "zhihu-browser",
+      "url": "https://zhihu.com/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-question-prefix",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/questionable",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-topic-prefix",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/topics/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-unrelated-path",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com/people/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-domain-suffix",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com.evil.example/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-lookalike-domain",
+      "module": "zhihu-browser",
+      "url": "https://www-bad.zhihuX.com/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-default-port-candidate",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com:443/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-site-language",
+      "module": "github-request-language",
+      "url": "https://github.com/giturass/B-box?tab=readme",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "en-us"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-raw-language",
+      "module": "github-request-language",
+      "url": "https://raw.githubusercontent.com/a/b/main/file",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:1"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "en-us"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-gist-language",
+      "module": "github-request-language",
+      "url": "https://gist.githubusercontent.com/a/b/raw/file",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:1"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "en-us"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-missing-language",
+      "module": "github-request-language",
+      "url": "https://github.com/",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-raw-missing-language",
+      "module": "github-request-language",
+      "url": "https://raw.githubusercontent.com/a/b",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:1"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-empty-language-list",
+      "module": "github-request-language",
+      "url": "https://gist.githubusercontent.com/a/b",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": []
+      },
+      "matched_rules": [
+        "header_rewrite:1"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-http-unchanged",
+      "module": "github-request-language",
+      "url": "http://github.com/a/b",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-api-excluded",
+      "module": "github-request-language",
+      "url": "https://api.github.com/repos/a/b",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-gist-site-excluded",
+      "module": "github-request-language",
+      "url": "https://gist.github.com/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-domain-suffix",
+      "module": "github-request-language",
+      "url": "https://github.com.evil.example/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-raw-domain-suffix",
+      "module": "github-request-language",
+      "url": "https://raw.githubusercontent.com.evil.example/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-otherusercontent-excluded",
+      "module": "github-request-language",
+      "url": "https://avatars.githubusercontent.com/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-default-port-candidate",
+      "module": "github-request-language",
+      "url": "https://github.com:443/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [
+        "header_rewrite:0"
+      ],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "en-us"
+          ]
+        }
+      }
+    },
+    {
+      "id": "google-cn-redirect-nondefault-port-scope",
+      "module": "google-cn-redirect",
+      "url": "https://google.cn:8443/search",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhihu-browser-nondefault-port-scope",
+      "module": "zhihu-browser",
+      "url": "https://www.zhihu.com:8443/question/1",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "User-Agent": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "User-Agent": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-request-language-nondefault-port-scope",
+      "module": "github-request-language",
+      "url": "https://github.com:8443/a",
+      "request_headers": {
+        "X-Trace": [
+          "preserved"
+        ],
+        "Accept-Language": [
+          "old-value",
+          "second-old-value"
+        ]
+      },
+      "matched_rules": [],
+      "expected": {
+        "status": 0,
+        "headers": {
+          "X-Trace": [
+            "preserved"
+          ],
+          "Accept-Language": [
+            "old-value",
+            "second-old-value"
+          ]
+        }
+      }
+    }
+  ],
+  "mitm_cases": [
+    {
+      "id": "mitm-google-positive-0",
+      "module": "google-cn-redirect",
+      "host": "g.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-positive-1",
+      "module": "google-cn-redirect",
+      "host": "www.g.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-positive-2",
+      "module": "google-cn-redirect",
+      "host": "google.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-positive-3",
+      "module": "google-cn-redirect",
+      "host": "www.google.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-positive-4",
+      "module": "google-cn-redirect",
+      "host": "ditu.google.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-positive-5",
+      "module": "google-cn-redirect",
+      "host": "maps.google.cn",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-negative-0",
+      "module": "google-cn-redirect",
+      "host": "google.cn.evil.example",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-negative-1",
+      "module": "google-cn-redirect",
+      "host": "mail.google.cn",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-negative-2",
+      "module": "google-cn-redirect",
+      "host": "www.google.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-negative-3",
+      "module": "google-cn-redirect",
+      "host": "dituXgoogle.cn",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-google-nondefault-port",
+      "module": "google-cn-redirect",
+      "host": "google.cn",
+      "port": 8443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-zhihu-positive-0",
+      "module": "zhihu-browser",
+      "host": "www.zhihu.com",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-zhihu-positive-1",
+      "module": "zhihu-browser",
+      "host": "m.www.zhihu.com",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-zhihu-negative-0",
+      "module": "zhihu-browser",
+      "host": "zhihu.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-zhihu-negative-1",
+      "module": "zhihu-browser",
+      "host": "www.zhihu.com.evil.example",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-zhihu-negative-2",
+      "module": "zhihu-browser",
+      "host": "evilzhihu.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-positive-0",
+      "module": "github-request-language",
+      "host": "github.com",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-positive-1",
+      "module": "github-request-language",
+      "host": "raw.githubusercontent.com",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-positive-2",
+      "module": "github-request-language",
+      "host": "gist.githubusercontent.com",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-positive-3",
+      "module": "github-request-language",
+      "host": "GITHUB.COM",
+      "port": 443,
+      "expected": true,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-negative-0",
+      "module": "github-request-language",
+      "host": "api.github.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-negative-1",
+      "module": "github-request-language",
+      "host": "gist.github.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-negative-2",
+      "module": "github-request-language",
+      "host": "github.com.evil.example",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-negative-3",
+      "module": "github-request-language",
+      "host": "x.raw.githubusercontent.com",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "mitm-github-negative-4",
+      "module": "github-request-language",
+      "host": "raw.githubusercontent.com.evil.example",
+      "port": 443,
+      "expected": false,
+      "sniffed_sni": false
+    },
+    {
+      "id": "google-cn-redirect-nondefault-port-sniffed-sni",
+      "module": "google-cn-redirect",
+      "host": "google.cn",
+      "port": 8443,
+      "sniffed_sni": true,
+      "expected": true
+    },
+    {
+      "id": "zhihu-browser-nondefault-port-sniffed-sni",
+      "module": "zhihu-browser",
+      "host": "www.zhihu.com",
+      "port": 8443,
+      "sniffed_sni": true,
+      "expected": true
+    },
+    {
+      "id": "zhihu-browser-nondefault-port-without-sni",
+      "module": "zhihu-browser",
+      "host": "www.zhihu.com",
+      "port": 8443,
+      "sniffed_sni": false,
+      "expected": false
+    },
+    {
+      "id": "github-request-language-nondefault-port-sniffed-sni",
+      "module": "github-request-language",
+      "host": "github.com",
+      "port": 8443,
+      "sniffed_sni": true,
+      "expected": true
+    },
+    {
+      "id": "github-request-language-nondefault-port-without-sni",
+      "module": "github-request-language",
+      "host": "github.com",
+      "port": 8443,
+      "sniffed_sni": false,
+      "expected": false
+    }
+  ]
+}

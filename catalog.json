@@ -1,0 +1,61 @@
+{
+  "format": "b-box-module-catalog",
+  "version": 1,
+  "modules": [
+    {
+      "id": "google-cn-redirect",
+      "name": "Google CN 重定向",
+      "path": "modules/google-cn-redirect.bbmd",
+      "sha256": "23bf1314767c7fd18a7191c242db7be5f55fe47011451f1ac5f77eab4eba61a4",
+      "summary": "将 Google 中国域名的搜索和地图请求以 302 跳转到国际域名，保留路径和查询参数。",
+      "source": "docs/source.md#google-cn",
+      "requirements": [
+        "http_rewrite",
+        "mitm",
+        "trusted_ca",
+        "routed_traffic"
+      ],
+      "limitations": [
+        "仅匹配列出的 Google 中国域名；目标国际域名的访问路由由配置决定。",
+        "302 保留 URL 路径和查询参数；客户端跟随跳转时对方法和正文的处理遵循客户端自身规则。"
+      ]
+    },
+    {
+      "id": "zhihu-browser",
+      "name": "知乎浏览优化",
+      "path": "modules/zhihu-browser.bbmd",
+      "sha256": "ea91437422ba6a729e3456c99afc9e1d1f5eef4de01be4a2d10fa50e17c2dbcc",
+      "summary": "对知乎子域下 question/topic 页面请求替换已有 User-Agent，使用原需求指定的 iPhone 客户端标识。",
+      "source": "docs/source.md#zhihu",
+      "requirements": [
+        "http_rewrite",
+        "mitm",
+        "trusted_ca",
+        "routed_traffic"
+      ],
+      "limitations": [
+        "保留原需求 operation=replace：请求没有 User-Agent 时不新增。",
+        "仅匹配知乎子域的 question/topic 路径边界；不匹配主域或其他页面。",
+        "页面表现由知乎服务端决定，指定的 User-Agent 不保证长期有效；不改变登录或付费权限。"
+      ]
+    },
+    {
+      "id": "github-request-language",
+      "name": "GitHub 请求语言调整",
+      "path": "modules/github-request-language.bbmd",
+      "sha256": "76af8fe97c2783720d8b1841933b3cb3bb0d67c90b04126928d728b2b40295a2",
+      "summary": "对 github.com、raw.githubusercontent.com、gist.githubusercontent.com 的 HTTPS 请求，将已有 Accept-Language 替换为 en-us。",
+      "source": "docs/source.md#github",
+      "requirements": [
+        "http_rewrite",
+        "mitm",
+        "trusted_ca",
+        "routed_traffic"
+      ],
+      "limitations": [
+        "保留原需求 operation=replace：请求没有 Accept-Language 时不新增。",
+        "修改请求语言不保证解决 HTTP 429，不增加 GitHub API 配额；不匹配 api.github.com 或 gist.github.com。"
+      ]
+    }
+  ]
+}

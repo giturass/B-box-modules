@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "知乎浏览优化",
+  "description": "对知乎子域下 question/topic 页面请求替换已有 User-Agent，使用原需求指定的 iPhone 客户端标识。",
+  "mitm": {
+    "hosts": [
+      "*.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "name": "知乎 question/topic User-Agent",
+        "pattern": "^https?://(?:[A-Za-z0-9-]+\\.)+zhihu\\.com/(?:question|topic)(?:[/?]|$)",
+        "phase": "request",
+        "operation": "replace",
+        "header": "User-Agent",
+        "value": "osee2unifiedRelease/4432 osee2unifiedReleaseVersion/7.8.0 Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
+    ]
+  }
+}

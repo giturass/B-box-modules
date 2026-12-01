@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+core/
+.ci-core/
+validation-logs/
+.DS_Store
+local.properties
+.local-signing/
+*.apk
+*.aar
+*.jks
+*.keystore

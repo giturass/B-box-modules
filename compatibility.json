@@ -1,0 +1,14 @@
+{
+  "format": "b-box-module-compatibility",
+  "version": 1,
+  "core": {
+    "repository": "giturass/sing-box",
+    "sha": "7aba09fdf515f5e2141c5e6cf9bf3f89cd68ef4c",
+    "go_version": "1.27.4",
+    "upstream_tag": "v1.15.0-alpha.15"
+  },
+  "app": {
+    "repository": "giturass/B-box",
+    "sha": "9b7d9378695420166c71754f84185308f57cb59c"
+  }
+}

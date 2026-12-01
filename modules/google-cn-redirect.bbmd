@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google CN 重定向",
+  "description": "将 Google 中国域名的搜索和地图请求以 302 跳转到国际域名，保留路径和查询参数。",
+  "mitm": {
+    "hosts": [
+      "g.cn",
+      "www.g.cn",
+      "google.cn",
+      "www.google.cn",
+      "ditu.google.cn",
+      "maps.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "name": "Google 搜索服务重定向",
+        "pattern": "^https?://(?:www\\.)?(?:g|google)\\.cn([/?].*)?$",
+        "action": "302",
+        "replacement": "https://www.google.com${1}"
+      },
+      {
+        "name": "Google 地图服务重定向",
+        "pattern": "^https?://(?:ditu|maps)\\.google\\.cn([/?].*)?$",
+        "action": "302",
+        "replacement": "https://maps.google.com${1}"
+      }
+    ]
+  }
+}

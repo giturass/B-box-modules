@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "GitHub 请求语言调整",
+  "description": "对 github.com、raw.githubusercontent.com、gist.githubusercontent.com 的 HTTPS 请求，将已有 Accept-Language 替换为 en-us。",
+  "mitm": {
+    "hosts": [
+      "github.com",
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "name": "GitHub 请求语言",
+        "pattern": "^https://github\\.com/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Accept-Language",
+        "value": "en-us"
+      },
+      {
+        "name": "GitHub Raw / Gist 请求语言",
+        "pattern": "^https://(?:raw|gist)\\.githubusercontent\\.com/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Accept-Language",
+        "value": "en-us"
+      }
+    ]
+  }
+}

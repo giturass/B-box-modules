@@ -1,0 +1,101 @@
+name: Validate B-box modules
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modules-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BBOX_MODULE_REPO: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate repository files and record baselines
+        id: baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-logs
+          echo "BBOX_EXPANDED_DIR=$RUNNER_TEMP/b-box-expanded" >> "$GITHUB_ENV"
+          echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          python3 tools/validate.py 2>&1 | tee validation-logs/static.log
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path('compatibility.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key in ('repository', 'sha', 'go_version'):
+                  output.write(f"{key}={config['core'][key]}\n")
+          Path('validation-logs/baselines.json').write_text(json.dumps({
+              'module_repository_sha': os.environ['GITHUB_SHA'],
+              'run_url': f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              'compatibility': config,
+          }, indent=2) + '\n')
+          PY
+
+      - name: Check out the pinned B-box core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.baselines.outputs.repository }}
+          ref: ${{ steps.baselines.outputs.sha }}
+          path: .ci-core
+          persist-credentials: false
+
+      - name: Verify core commit and dependency copies
+        shell: bash
+        env:
+          EXPECTED_CORE_SHA: ${{ steps.baselines.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C .ci-core rev-parse HEAD)" = "$EXPECTED_CORE_SHA"
+          test -z "$(git -C .ci-core status --porcelain)"
+          python3 .ci-core/.b-box/verify.py 2>&1 | tee validation-logs/core-dependencies.log
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ steps.baselines.outputs.go_version }}
+          cache-dependency-path: .ci-core/go.sum
+
+      - name: Install repository tests into the temporary core checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp tests/core_module_test.go .ci-core/experimental/libbox/bbox_module_repository_test.go
+          cp tests/core_httpdebug_test.go .ci-core/experimental/httpdebug/bbox_module_repository_test.go
+          go version | tee validation-logs/go-version.log
+
+      - name: Test native module descriptions and profile lifecycle
+        id: libbox
+        working-directory: .ci-core
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -json -race -tags=with_xhttp -ldflags=-checklinkname=0 ./experimental/libbox -run '^TestModuleRepository' -count=1 -timeout=5m 2>&1 | tee "$BBOX_MODULE_REPO/validation-logs/libbox.jsonl"
+
+      - name: Test actual HTTP rewrite and MITM selection behavior
+        if: ${{ !cancelled() && steps.libbox.outcome == 'success' }}
+        working-directory: .ci-core
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -json -race -ldflags=-checklinkname=0 ./experimental/httpdebug -run '^TestModuleRepository' -count=1 -timeout=5m 2>&1 | tee "$BBOX_MODULE_REPO/validation-logs/httpdebug.jsonl"
+
+      - name: Preserve validation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: module-validation-${{ github.sha }}
+          path: validation-logs/
+          if-no-files-found: warn
+          retention-days: 30
